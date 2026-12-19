@@ -1,0 +1,948 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio | Web Developer</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #080b14;
+  --card: #111827;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --primary: #8b5cf6;
+  --secondary: #06b6d4;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a { text-decoration: none; color: inherit; }
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 8%;
+  background: rgba(8,11,20,.92);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #1e293b;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--muted);
+  transition: .3s;
+}
+
+.nav-links a:hover { color: white; }
+
+.menu-btn {
+  display: none;
+  background: none;
+  color: white;
+  border: none;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+section { padding: 90px 8%; }
+
+.hero {
+  min-height: 88vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+}
+
+.hero-content { max-width: 650px; }
+
+.tag {
+  color: #c4b5fd;
+  background: #1e1b4b;
+  padding: 8px 16px;
+  border-radius: 30px;
+  display: inline-block;
+  margin-bottom: 25px;
+  font-size: 13px;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 6vw, 68px);
+  line-height: 1.12;
+  margin-bottom: 20px;
+}
+
+.gradient {
+  background: linear-gradient(90deg, #a78bfa, #22d3ee);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p, .about p {
+  color: var(--muted);
+  font-size: 16px;
+  margin-bottom: 28px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 25px;
+  background: linear-gradient(90deg, #7c3aed, #0891b2);
+  color: white;
+  border-radius: 8px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px #7c3aed55;
+}
+
+.hero-box {
+  width: 300px;
+  height: 300px;
+  border-radius: 30px;
+  background: linear-gradient(135deg,#7c3aed,#0891b2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 100px;
+  box-shadow: 0 0 70px #7c3aed44;
+  flex-shrink: 0;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.section-desc {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 50px;
+}
+
+.about-card, .skill-card, .project-card, .contact-card {
+  background: var(--card);
+  border: 1px solid #263244;
+  border-radius: 16px;
+  padding: 30px;
+  transition: .3s;
+}
+
+.about-card:hover, .project-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--primary);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 20px;
+}
+
+.skill-card { text-align: center; }
+.skill-card h3 { margin-bottom: 8px; }
+.skill-card p { color: var(--muted); font-size: 14px; }
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 25px;
+}
+
+.project-card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-icon {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.project-card h3 { font-size: 22px; margin-bottom: 10px; }
+.project-card p { color: var(--muted); margin-bottom: 20px; flex: 1; }
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.project-tags span {
+  font-size: 12px;
+  padding: 5px 10px;
+  background: #25204a;
+  color: #c4b5fd;
+  border-radius: 20px;
+}
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.demo-btn {
+  background: transparent;
+  border: 1px solid #8b5cf6;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.demo-btn:hover { background: #7c3aed; }
+
+.contact-card {
+  max-width: 650px;
+  margin: auto;
+  text-align: center;
+}
+
+.contact-card p { color: var(--muted); margin: 15px 0 25px; }
+
+footer {
+  text-align: center;
+  padding: 25px;
+  border-top: 1px solid #263244;
+  color: var(--muted);
+}
+
+/* Project modal */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: #000c;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  z-index: 200;
+}
+
+.modal.active { display: flex; }
+
+.modal-content {
+  background: #111827;
+  border: 1px solid #334155;
+  width: 100%;
+  max-width: 470px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 25px;
+  border-radius: 15px;
+  position: relative;
+}
+
+.close {
+  position: absolute;
+  right: 20px;
+  top: 12px;
+  font-size: 27px;
+  cursor: pointer;
+  color: #94a3b8;
+}
+
+.modal-content h2 { margin-bottom: 18px; }
+
+.modal-content input,
+.modal-content button {
+  font-family: inherit;
+}
+
+.field {
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0;
+  background: #080b14;
+  border: 1px solid #334155;
+  border-radius: 7px;
+  color: white;
+}
+
+.result {
+  padding: 12px;
+  background: #1e293b;
+  border-radius: 8px;
+  margin: 12px 0;
+  color: #67e8f9;
+}
+
+.calc-display {
+  width: 100%;
+  padding: 20px;
+  background: #080b14;
+  border: 1px solid #334155;
+  color: white;
+  font-size: 26px;
+  text-align: right;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 8px;
+}
+
+.calc-grid button {
+  padding: 16px 5px;
+  background: #263244;
+  border: none;
+  border-radius: 7px;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.calc-grid button:hover { background: #7c3aed; }
+
+.calc-grid .equal { background: #7c3aed; }
+
+.action-btn {
+  padding: 11px 15px;
+  background: #7c3aed;
+  border: none;
+  border-radius: 7px;
+  color: white;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.transaction {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #334155;
+  gap: 10px;
+}
+
+.transaction small { color: var(--muted); }
+
+.delete-btn {
+  background: #7f1d1d;
+  color: white;
+  border: none;
+  padding: 7px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.quiz-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  background: #263244;
+  color: white;
+  border: 1px solid #475569;
+  border-radius: 7px;
+  margin: 8px 0;
+  cursor: pointer;
+}
+
+.quiz-option:hover { background: #4c1d95; }
+
+@media(max-width:768px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    background: #111827;
+    flex-direction: column;
+  }
+
+  .nav-links.show { display: flex; }
+  .menu-btn { display: block; }
+  .hero { flex-direction: column; text-align: center; padding-top: 60px; }
+  .hero-box { width: 210px; height: 210px; font-size: 70px; }
+  .projects-grid { grid-template-columns: 1fr; }
+  section { padding: 65px 6%; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">Portfolio.</div>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" onclick="toggleMenu()">Home</a></li>
+    <li><a href="#about" onclick="toggleMenu()">About</a></li>
+    <li><a href="#skills" onclick="toggleMenu()">Skills</a></li>
+    <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
+    <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="tag">✦ Available for opportunities</span>
+    <h1>Hello, I'm <span class="gradient">Your Name</span></h1>
+    <h2>Frontend Web Developer</h2>
+    <p>
+      I create beautiful, responsive and user-friendly websites
+      using HTML, CSS and JavaScript. I love turning creative
+      ideas into real-world digital experiences.
+    </p>
+    <a href="#projects" class="btn">Explore My Work →</a>
+  </div>
+  <div class="hero-box">💻</div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+  <h2 class="section-title">About <span class="gradient">Me</span></h2>
+  <p class="section-desc">A little introduction about myself</p>
+  <div class="about-card">
+    <h3>Who Am I?</h3>
+    <p>
+      I am a passionate frontend developer interested in
+      creating modern and interactive web applications.
+      I enjoy learning new technologies, solving problems
+      and building projects that provide great user experiences.
+    </p>
+    <p>
+      My goal is to become a skilled web developer and
+      contribute to innovative digital products.
+    </p>
+  </div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+  <h2 class="section-title">My <span class="gradient">Skills</span></h2>
+  <p class="section-desc">Technologies I work with</p>
+
+  <div class="skills-grid">
+    <div class="skill-card">
+      <h3>🌐 HTML5</h3>
+      <p>Semantic and accessible structure</p>
+    </div>
+    <div class="skill-card">
+      <h3>🎨 CSS3</h3>
+      <p>Responsive and modern styling</p>
+    </div>
+    <div class="skill-card">
+      <h3>⚡ JavaScript</h3>
+      <p>Interactive web experiences</p>
+    </div>
+    <div class="skill-card">
+      <h3>📱 Responsive Design</h3>
+      <p>Mobile-friendly layouts</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+  <h2 class="section-title">My <span class="gradient">Projects</span></h2>
+  <p class="section-desc">
+    Some interactive applications I've built using web technologies
+  </p>
+
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-icon">🧮</div>
+      <h3>Smart Calculator</h3>
+      <p>
+        A simple and interactive calculator with basic
+        arithmetic operations and a clean interface.
+      </p>
+      <div class="project-tags">
+        <span>HTML</span><span>CSS</span><span>JavaScript</span>
+      </div>
+      <div class="project-actions">
+        <button class="btn" onclick="openProject('calculator')">Live Demo →</button>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">💰</div>
+      <h3>Expense Tracker</h3>
+      <p>
+        Track income, expenses and balance with
+        transaction management and local storage.
+      </p>
+      <div class="project-tags">
+        <span>HTML</span><span>CSS</span><span>JavaScript</span>
+      </div>
+      <div class="project-actions">
+        <button class="btn" onclick="openProject('expense')">Live Demo →</button>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">🧠</div>
+      <h3>Quiz Game</h3>
+      <p>
+        Test your knowledge with multiple-choice
+        questions, instant feedback and score tracking.
+      </p>
+      <div class="project-tags">
+        <span>HTML</span><span>CSS</span><span>JavaScript</span>
+      </div>
+      <div class="project-actions">
+        <button class="btn" onclick="openProject('quiz')">Live Demo →</button>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">🌤️</div>
+      <h3>Weather App</h3>
+      <p>
+        Get live weather information by searching
+        for a city using a weather API.
+      </p>
+      <div class="project-tags">
+        <span>HTML</span><span>CSS</span><span>JavaScript</span><span>API</span>
+      </div>
+      <div class="project-actions">
+        <button class="btn" onclick="openProject('weather')">Live Demo →</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+  <h2 class="section-title">Get In <span class="gradient">Touch</span></h2>
+  <p class="section-desc">Let's connect and create something amazing!</p>
+  <div class="contact-card">
+    <h2>Have a project in mind?</h2>
+    <p>
+      I'm always interested in learning, collaborating
+      and exploring new opportunities.
+    </p>
+    <a href="mailto:yourmail@example.com" class="btn">✉ Contact Me</a>
+    <p>
+      <a href="https://github.com/" target="_blank">GitHub</a>
+      &nbsp; | &nbsp;
+      <a href="https://linkedin.com/" target="_blank">LinkedIn</a>
+    </p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Your Name. All Rights Reserved.</p>
+  <p>Designed with ❤️ using HTML, CSS & JavaScript</p>
+</footer>
+
+<!-- PROJECT MODAL -->
+
+<div class="modal" id="projectModal">
+  <div class="modal-content">
+    <span class="close" onclick="closeProject()">×</span>
+    <div id="projectContent"></div>
+  </div>
+</div>
+
+<script>
+
+/* NAVIGATION */
+
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('show');
+}
+
+/* MODAL */
+
+const modal = document.getElementById('projectModal');
+const content = document.getElementById('projectContent');
+
+function openProject(type) {
+  modal.classList.add('active');
+
+  if(type === 'calculator') showCalculator();
+  if(type === 'expense') showExpense();
+  if(type === 'quiz') showQuiz();
+  if(type === 'weather') showWeather();
+}
+
+function closeProject() {
+  modal.classList.remove('active');
+}
+
+modal.addEventListener('click', e => {
+  if(e.target === modal) closeProject();
+});
+
+/* CALCULATOR */
+
+function showCalculator() {
+  content.innerHTML = `
+    <h2>🧮 Smart Calculator</h2>
+    <input class="calc-display" id="calcDisplay" value="0" readonly>
+    <div class="calc-grid">
+      <button onclick="calcClear()">AC</button>
+      <button onclick="calcInput('%')">%</button>
+      <button onclick="calcDelete()">DEL</button>
+      <button onclick="calcInput('/')">÷</button>
+
+      <button onclick="calcInput('7')">7</button>
+      <button onclick="calcInput('8')">8</button>
+      <button onclick="calcInput('9')">9</button>
+      <button onclick="calcInput('*')">×</button>
+
+      <button onclick="calcInput('4')">4</button>
+      <button onclick="calcInput('5')">5</button>
+      <button onclick="calcInput('6')">6</button>
+      <button onclick="calcInput('-')">−</button>
+
+      <button onclick="calcInput('1')">1</button>
+      <button onclick="calcInput('2')">2</button>
+      <button onclick="calcInput('3')">3</button>
+      <button onclick="calcInput('+')">+</button>
+
+      <button onclick="calcInput('0')">0</button>
+      <button onclick="calcInput('.')">.</button>
+      <button class="equal" style="grid-column:span 2" onclick="calcResult()">=</button>
+    </div>
+  `;
+}
+
+function calcInput(value) {
+  const display = document.getElementById('calcDisplay');
+  if(display.value === 'Error') display.value = '0';
+
+  if(display.value === '0' && /[0-9.]/.test(value)) {
+    display.value = value;
+  } else {
+    display.value += value;
+  }
+}
+
+function calcClear() {
+  document.getElementById('calcDisplay').value = '0';
+}
+
+function calcDelete() {
+  const d = document.getElementById('calcDisplay');
+  d.value = d.value.slice(0,-1) || '0';
+}
+
+function calcResult() {
+  const d = document.getElementById('calcDisplay');
+  try {
+    const expression = d.value;
+    if(!/^[0-9+*/%.() -]+$/.test(expression)) throw Error();
+    const result = Function('"use strict";return (' + expression + ')')();
+    if(!Number.isFinite(result)) throw Error();
+    d.value = String(Number(result.toFixed(8)));
+  } catch {
+    d.value = 'Error';
+  }
+}
+
+/* EXPENSE TRACKER */
+
+let transactions = JSON.parse(
+  localStorage.getItem('myTransactions') || '[]'
+);
+
+function showExpense() {
+  content.innerHTML = `
+    <h2>💰 Expense Tracker</h2>
+    <div class="result" id="balance">Balance: ₹0</div>
+    <p>Income: <b id="income">₹0</b></p>
+    <p>Expenses: <b id="expenses">₹0</b></p>
+
+    <input class="field" id="transName" placeholder="Transaction name">
+    <input class="field" id="transAmount" type="number" placeholder="Amount (₹)">
+    <select class="field" id="transType">
+      <option value="income">Income (+)</option>
+      <option value="expense">Expense (-)</option>
+    </select>
+    <button class="action-btn" onclick="addTransaction()">Add Transaction</button>
+
+    <h3 style="margin-top:20px">History</h3>
+    <div id="transList"></div>
+  `;
+
+  renderTransactions();
+}
+
+function addTransaction() {
+  const name = document.getElementById('transName').value.trim();
+  const amount = Number(document.getElementById('transAmount').value);
+  const type = document.getElementById('transType').value;
+
+  if(!name || !Number.isFinite(amount) || amount <= 0) {
+    alert('Please enter a valid name and amount.');
+    return;
+  }
+
+  transactions.push({
+    id: Date.now() + Math.random(),
+    name, amount, type
+  });
+
+  saveTransactions();
+  renderTransactions();
+  document.getElementById('transName').value = '';
+  document.getElementById('transAmount').value = '';
+}
+
+function saveTransactions() {
+  localStorage.setItem('myTransactions', JSON.stringify(transactions));
+}
+
+function renderTransactions() {
+  const income = transactions
+    .filter(t => t.type === 'income')
+    .reduce((s,t) => s + t.amount,0);
+
+  const expenses = transactions
+    .filter(t => t.type === 'expense')
+    .reduce((s,t) => s + t.amount,0);
+
+  document.getElementById('income').textContent = '₹' + income.toFixed(2);
+  document.getElementById('expenses').textContent = '₹' + expenses.toFixed(2);
+  document.getElementById('balance').textContent =
+    'Balance: ₹' + (income-expenses).toFixed(2);
+
+  document.getElementById('transList').innerHTML =
+    transactions.length ? transactions.map(t => `
+      <div class="transaction">
+        <div>
+          <b>${escapeHTML(t.name)}</b><br>
+          <small>${t.type}</small>
+        </div>
+        <span>${t.type === 'income' ? '+' : '-'}₹${t.amount.toFixed(2)}</span>
+        <button class="delete-btn" onclick="deleteTransaction('${t.id}')">Delete</button>
+      </div>
+    `).join('') : '<p style="color:#94a3b8;margin-top:12px">No transactions yet.</p>';
+}
+
+function escapeHTML(str) {
+  return str.replace(/[&<>"']/g, c => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;',
+    '"':'&quot;', "'":'&#39;'
+  })[c]);
+}
+
+function deleteTransaction(id) {
+  transactions = transactions.filter(t => String(t.id) !== id);
+  saveTransactions();
+  renderTransactions();
+}
+
+/* QUIZ GAME */
+
+const questions = [
+  {
+    q:'What does HTML stand for?',
+    a:['Hyper Text Markup Language','High Text Machine Language','Hyper Tool Markup Language','Home Text Language'],
+    c:0
+  },
+  {
+    q:'Which language is used for styling web pages?',
+    a:['Python','CSS','Java','C++'],
+    c:1
+  },
+  {
+    q:'Which keyword declares a constant in JavaScript?',
+    a:['var','let','const','static'],
+    c:2
+  },
+  {
+    q:'Which symbol is used for an ID selector in CSS?',
+    a:['.','#','*','@'],
+    c:1
+  },
+  {
+    q:'Which method selects an element by its ID?',
+    a:['getElementById()','queryClass()','getElement()','selectId()'],
+    c:0
+  }
+];
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+function showQuiz() {
+  currentQuestion = 0;
+  score = 0;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  answered = false;
+
+  if(currentQuestion >= questions.length) {
+    content.innerHTML = `
+      <h2>🎉 Quiz Completed!</h2>
+      <div class="result">
+        Your Score: ${score}/${questions.length}
+      </div>
+      <button class="action-btn" onclick="showQuiz()">Play Again</button>
+    `;
+    return;
+  }
+
+  const q = questions[currentQuestion];
+
+  content.innerHTML = `
+    <h2>🧠 Quiz Game</h2>
+    <p style="color:#94a3b8">
+      Question ${currentQuestion+1} of ${questions.length}
+    </p>
+    <h3 style="margin:18px 0">${q.q}</h3>
+    <div id="quizOptions">
+      ${q.a.map((option,i) => `
+        <button class="quiz-option" onclick="checkAnswer(${i})">${option}</button>
+      `).join('')}
+    </div>
+    <div id="quizFeedback" class="result">Choose your answer.</div>
+    <button class="action-btn" id="nextQuestion" onclick="nextQuestion()" disabled>
+      Next Question →
+    </button>
+  `;
+}
+
+function checkAnswer(index) {
+  if(answered) return;
+  answered = true;
+
+  const correct = questions[currentQuestion].c;
+  const buttons = document.querySelectorAll('.quiz-option');
+
+  buttons.forEach((b,i) => {
+    b.disabled = true;
+    if(i === correct) b.style.borderColor = '#22c55e';
+    if(i === index && i !== correct) b.style.borderColor = '#ef4444';
+  });
+
+  if(index === correct) {
+    score++;
+    document.getElementById('quizFeedback').textContent = '✓ Correct Answer!';
+  } else {
+    document.getElementById('quizFeedback').textContent =
+      '✗ Incorrect! Correct answer: ' + questions[currentQuestion].a[correct];
+  }
+
+  document.getElementById('nextQuestion').disabled = false;
+}
+
+function nextQuestion() {
+  if(!answered) return;
+  currentQuestion++;
+  renderQuestion();
+}
+
+/* WEATHER APP */
+
+function showWeather() {
+  content.innerHTML = `
+    <h2>🌤️ Weather App</h2>
+    <p style="color:#94a3b8;margin-bottom:15px">
+      Search current weather by city name.
+    </p>
+    <input class="field" id="cityInput" placeholder="Enter city name">
+    <button class="action-btn" onclick="getWeather()">Search Weather</button>
+    <div id="weatherResult" class="result">
+      Enter a city to see its weather.
+    </div>
+    <p style="font-size:12px;color:#94a3b8;margin-top:12px">
+      Requires an OpenWeather API key.
+    </p>
+  `;
+}
+
+async function getWeather() {
+  const city = document.getElementById('cityInput').value.trim();
+  const result = document.getElementById('weatherResult');
+
+  if(!city) {
+    result.textContent = 'Please enter a city name.';
+    return;
+  }
+
+  const API_KEY = 'YOUR_OPENWEATHER_API_KEY';
+
+  if(API_KEY === 'YOUR_OPENWEATHER_API_KEY') {
+    result.textContent = 'Add your OpenWeather API key in the code to enable live weather.';
+    return;
+  }
+
+  result.textContent = 'Loading weather...';
+
+  try {
+    const url = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${API_KEY}&units=metric`;
+
+    const response = await fetch(url);
+    const data = await response.json();
+
+    if(!response.ok) throw Error(data.message || 'City not found');
+
+    result.innerHTML = `
+      <h3>${escapeHTML(data.name)}, ${escapeHTML(data.sys.country)}</h3>
+      <h1 style="font-size:38px">${Math.round(data.main.temp)}°C</h1>
+      <p>${escapeHTML(data.weather[0].description)}</p>
+      <p>Feels like: ${Math.round(data.main.feels_like)}°C</p>
+      <p>Humidity: ${data.main.humidity}%</p>
+      <p>Wind: ${data.wind.speed} m/s</p>
+    `;
+  } catch(error) {
+    result.textContent = 'Error: ' + error.message;
+  }
+}
+
+</script>
+
+</body>
+</html>
